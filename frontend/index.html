@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CAP Theorem Demo</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="container">
+      <section class="hero">
+        <h1>CAP Theorem Dashboard</h1>
+        <p>Switch AP/CP modes, create partitions, and observe per-node state divergence.</p>
+      </section>
+
+      <section class="panel">
+        <label for="nodes">Node URLs (comma separated)</label>
+        <input id="nodes" value="http://localhost:8081,http://localhost:8082,http://localhost:8083" />
+        <div class="row">
+          <button id="refresh">Refresh</button>
+          <button id="set-ap">Set AP</button>
+          <button id="set-cp">Set CP</button>
+          <button id="heal-all">Heal All</button>
+        </div>
+      </section>
+
+      <section class="panel grid2">
+        <div>
+          <h2>Write</h2>
+          <label for="target-node">Target Node</label>
+          <select id="target-node"></select>
+          <label for="write-key">Key</label>
+          <input id="write-key" placeholder="e.g. user:1" />
+          <label for="write-value">Value</label>
+          <input id="write-value" placeholder="e.g. Alice" />
+          <button id="write-btn">Write</button>
+        </div>
+
+        <div>
+          <h2>Partition</h2>
+          <label for="partition-node">Isolated Node</label>
+          <select id="partition-node"></select>
+          <label for="blocked-peers">Blocked Peers (comma separated)</label>
+          <input id="blocked-peers" placeholder="auto-filled when node changes" />
+          <div class="row">
+            <button id="partition-btn">Apply Partition</button>
+            <button id="heal-btn">Heal Node</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>Node State</h2>
+        <div id="status-grid" class="status-grid"></div>
+      </section>
+
+      <section class="panel">
+        <h2>Recent Events (from DB)</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Node</th>
+              <th>Type</th>
+              <th>Key</th>
+              <th>Value</th>
+              <th>Details</th>
+              <th>Time</th>
+            </tr>
+          </thead>
+          <tbody id="events"></tbody>
+        </table>
+      </section>
+
+      <section class="panel">
+        <h2>Log</h2>
+        <pre id="log"></pre>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
